@@ -9,7 +9,7 @@ jobs:
         with:
           components: rust-src
       - name: Install cargo-skyline
-        run: cargo install --git https://github.com
+        run: cargo install --git https://github.com/jam1garner/cargo-skyline
       - name: Build NRO
         run: cargo skyline build --release
       - name: Upload NRO
