@@ -5,11 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@nightly
-        with:
-          components: rust-src
+      - name: Setup Skyline Toolchain
+        run: |
+          REPO="skyline-rs/rust/releases/latest/download"
+          FILE="rust-skyline-x86_64-unknown-linux-gnu.tar.xz"
+          curl -L "https://github.com/$REPO/$FILE" -o rust-skyline.tar.xz
+          mkdir -p ~/.rustup/toolchains/skyline
+          tar -xf rust-skyline.tar.xz -C ~/.rustup/toolchains/skyline --strip-components=1
+          rustup default skyline
       - name: Install cargo-skyline
-        run: cargo install --git https://github.com/jam1garner/cargo-skyline
+        run: cargo install cargo-skyline
       - name: Build NRO
         run: cargo skyline build --release
       - name: Upload NRO
