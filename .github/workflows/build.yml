@@ -1,0 +1,19 @@
+name: Build Skyline Plugin
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+      - name: Install cargo-skyline
+        run: cargo install --git https://github.com
+      - name: Build NRO
+        run: cargo skyline build --release
+      - name: Upload NRO
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-nro
+          path: target/aarch64-skyline-switch/release/*.nro
